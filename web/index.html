@@ -2201,7 +2201,7 @@ if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data||{});
 </script></body></html>
 
 <script>
-window.__ver=3;
+window.__ver=4;
 window.__ok=function(){return window.game&&window.game.ready()?1:0};
-window.__back=function(){var g=function(i){return document.getElementById(i)};if(!g('shop').hidden){g('bClose').click();return 1}return g('win').hidden?0:1};
+window.__back=function(){var g=function(i){return document.getElementById(i)};if(!g('shop').hidden){g('bClose').click();return 1}var m=!g('nav').hidden?['nav','bMenu']:!g('ql').hidden?['ql','qbtn']:0;if(m){g(m[0]).hidden=true;g(m[1]).setAttribute('aria-expanded','false');return 1}return g('win').hidden?0:1};
 </script>
