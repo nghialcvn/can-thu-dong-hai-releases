@@ -4,7 +4,7 @@ Game câu cá 3D chơi giải trí trên Android (màn ngang).
 
 ## Cài đặt
 
-Vào mục [Releases](../../releases), tải file `CanThuDongHai.apk` mới nhất rồi mở để cài.
+Tải [CanThuDongHai.apk](https://github.com/nghialcvn/can-thu-dong-hai-releases/raw/main/CanThuDongHai.apk) (bản 1.2) rồi mở file để cài.
 Cài đè lên bản cũ thì vẫn giữ tiến trình chơi. Game có bản mới thì app tự tải, không cần cài lại.
 
 Thư mục `web/` là bản game mà app đọc để tự cập nhật.
