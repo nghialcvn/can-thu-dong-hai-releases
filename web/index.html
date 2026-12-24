@@ -77,16 +77,16 @@ button:disabled{opacity:.5;cursor:default}
 .tag{position:absolute;left:0;top:0;background:#0a2233e0;border:1.5px solid #ffffff55;border-radius:10px;padding:3px 10px 4px;text-align:center;white-space:nowrap}
 .tag strong{display:block;font:400 15px/1.15 Lalezar,sans-serif;color:var(--sun)}.tag span{display:block;font-size:10px;line-height:1.2}
 .tag i{position:absolute;left:50%;bottom:calc(100% + 7px);margin-left:-12px;width:24px;height:24px;border-radius:50%;background:var(--sun);color:#3a2100;font:400 20px/24px Lalezar,sans-serif;font-style:normal;box-shadow:0 0 0 4px #ffb00066,0 0 16px 9px #ffcb2e88;animation:blink .8s ease-in-out infinite alternate}
-#boss{position:fixed;top:6px;left:8px;right:8px;max-width:900px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;pointer-events:none;transition:opacity .25s}#boss.cine{opacity:.14}
-.hb{display:flex;flex-direction:column;gap:2px;background:#0a2233cc;border-radius:12px;padding:5px 9px 7px}
+#boss{position:fixed;top:4px;left:8px;right:8px;max-width:900px;margin:auto;display:grid;grid-template-columns:repeat(2,minmax(0,260px));justify-content:space-between;gap:8px;pointer-events:none;transition:opacity .25s}#boss.cine{opacity:.14}
+.hb{display:flex;flex-direction:column;gap:1px;background:#0a2233b3;border-radius:9px;padding:2px 6px 4px}
 .r1{display:flex;justify-content:space-between;align-items:baseline;gap:8px;white-space:nowrap}
-.r1 h2{font-size:17px;line-height:1.25;overflow:hidden;text-overflow:ellipsis}#bn span{color:var(--sun);margin-left:3px}
-.r1>span{flex:none;font-size:11px;font-weight:700;color:#cfe6f5}
+.r1 h2{font-size:13px;line-height:1.25;overflow:hidden;text-overflow:ellipsis}#bn span{color:var(--sun);margin-left:3px}
+.r1>span{flex:none;font-size:9.5px;font-weight:700;color:#cfe6f5}
 .bar{height:22px;border-radius:8px;background:#0a1a28e6;border:3px solid #0a1a28;overflow:hidden;position:relative}
 .bar b{position:absolute;inset:0;transform-origin:0 50%}
-.hb .bar{border-width:2px;border-radius:6px}
-#hp{flex:1;min-height:26px}#hp b{background:linear-gradient(#ff8a5c,#e5261c)}#hp .lag{background:#ffe9a8;transition:transform .5s}
-#hp em{position:absolute;left:8px;top:50%;transform:translateY(-50%);font:700 11px/1 "Be Vietnam Pro",sans-serif;font-style:normal;text-shadow:0 0 3px #000,0 1px 2px #000}
+.hb .bar{border-width:1.5px;border-radius:5px}
+#hp{flex:1;min-height:13px}#hp b{background:linear-gradient(#ff8a5c,#e5261c)}#hp .lag{background:#ffe9a8;transition:transform .5s}
+#hp em{position:absolute;left:6px;top:50%;transform:translateY(-50%);font:700 8.5px/1 "Be Vietnam Pro",sans-serif;font-style:normal;text-shadow:0 0 3px #000,0 1px 2px #000}
 #msg{position:fixed;left:14px;right:14px;top:21%;text-align:center;font-size:clamp(30px,7vw,54px);pointer-events:none}
 #msg small{display:block;width:fit-content;max-width:min(440px,100%);margin:8px auto 0;padding:6px 14px;border-radius:12px;background:#0a2233d9;font:500 15px/1.4 "Be Vietnam Pro",sans-serif;-webkit-text-stroke:0}#msg small:empty{display:none}
 #msg.warn{color:#ff6a48}
@@ -122,10 +122,10 @@ button:disabled{opacity:.5;cursor:default}
 <style>
 #dock{position:fixed;inset:auto 0 0;padding:0 14px 18px;pointer-events:none;display:grid;gap:12px}
 #dock>*{pointer-events:auto}
-#ten{display:grid;gap:3px}
-#tb{height:19px}#tb::before{content:"";position:absolute;left:var(--a,55%);width:var(--w,30%);inset-block:0;background:#4be38c80;border-inline:3px solid var(--ok);z-index:1}
-#tb::after,#kb::after{content:"Lực dây";position:absolute;left:8px;top:0;bottom:0;display:grid;align-items:center;font-size:11px;font-weight:700;color:#fff;text-shadow:0 0 3px #000,0 1px 2px #000;z-index:2}#kb::after{content:"Khí"}
-#kb{height:17px}#kb b{background:#5ccbff}
+#ten{display:grid;gap:2px}
+#tb{height:12px}#tb::before{content:"";position:absolute;left:var(--a,55%);width:var(--w,30%);inset-block:0;background:#4be38c80;border-inline:2px solid var(--ok);z-index:1}
+#tb::after,#kb::after{content:"Lực dây";position:absolute;left:6px;top:0;bottom:0;display:grid;align-items:center;font-size:8.5px;line-height:1;font-weight:700;color:#fff;text-shadow:0 0 3px #000,0 1px 2px #000;z-index:2}#kb::after{content:"Khí"}
+#kb{height:10px}#kb b{background:#5ccbff}
 #skills{transition:opacity .25s}#skills.cine{opacity:.16}
 #ctl{display:flex;justify-content:space-between;align-items:end;gap:12px;pointer-events:none;max-width:1100px;width:100%;margin:auto}
 #ctl>*{pointer-events:auto}
@@ -164,7 +164,7 @@ button:disabled{opacity:.5;cursor:default}
 .grid{display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:520px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g2{grid-template-columns:1fr}
 .box header{flex-wrap:wrap}#sx.wide{order:9;width:100%;justify-content:flex-end}#sx.wide~#bClose{margin-left:auto}
-.r1{flex-wrap:wrap}.r1 h2{white-space:normal;font-size:15px}#dist,#pl{font-size:11px}}
+.r1{flex-wrap:wrap}.r1 h2{white-space:normal}}
 .fc{display:block;min-height:0;position:relative;background:#0a2638;border:2px solid var(--c);border-radius:10px;padding:2px 3px 5px;text-align:center;font-weight:500;overflow:hidden}
 .fc canvas{display:block;width:100%;height:auto;aspect-ratio:16/10}
 .fc strong{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fc span{display:block;font-size:10px;color:#cfe6f5;white-space:nowrap}
@@ -1806,7 +1806,7 @@ const demoTick=d=>{const m=demoF;if((m.t+=d)>20)return demoEnd();
  if(st!=='fight'||!F)return;
  // tự kéo tự thả, không để đứt dây hay hết máu
  hold=F.mode==='calm'&&F.ten<72;F.ten=Math.min(F.ten,90);F.slack=0;F.hp=Math.max(F.hp,F.max*.12);
- const left=Math.ceil(SPWAIT-(T-biteT));if(!spUsed&&left>0)$('dist').textContent=`Linh thú xuất chiêu sau ${left} giây`;
+ const left=Math.ceil(SPWAIT-(T-biteT));if(!spUsed&&left>0)$('dist').textContent=`Linh thú ra sau ${left}s`;
  $('act').textContent='Dừng xem';
  if(spUsed&&spir&&spir.t<0&&(m.end+=d)>1.2)demoEnd()};
 // ---- điều khiển: linh thú ngủ trong cần, cá cắn câu đủ SPWAIT giây thì phóng ra đánh đúng một lần rồi chui về
@@ -2201,7 +2201,7 @@ if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data||{});
 </script></body></html>
 
 <script>
-window.__ver=4;
+window.__ver=5;
 window.__ok=function(){return window.game&&window.game.ready()?1:0};
 window.__back=function(){var g=function(i){return document.getElementById(i)};if(!g('shop').hidden){g('bClose').click();return 1}var m=!g('nav').hidden?['nav','bMenu']:!g('ql').hidden?['ql','qbtn']:0;if(m){g(m[0]).hidden=true;g(m[1]).setAttribute('aria-expanded','false');return 1}return g('win').hidden?0:1};
 </script>
