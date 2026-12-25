@@ -2024,8 +2024,8 @@ const spiritTick=d=>{const s=spir,cine=!!s&&s.t>=0&&s.t<2.36;$('boss').classList
  if(s.t>=0)spStep(s,d)};
 // ===== NHIỆM VỤ: 4 bậc, nhận tối đa 4 cái, một con cá tính cho mọi nhiệm vụ hợp điều kiện =====
 const DIFF=[['Dễ','#7ee89a'],['Thường','#66c2ff'],['Khó','#ffa443'],['Đặc biệt','#ff6ad8']],QMAX=4;
-// đổi nhiệm vụ đang chào: mỗi ngày 5 lượt free, thêm 5 lượt tốn vé cùng bậc. Trả nhiệm vụ hên thì được mảnh vé
-const RRFREE=5,RRPAID=5,VMDROP=[.35,.5,.7,.9],VMNEED=10,VEUP=3;
+// đổi nhiệm vụ đang chào: mỗi ngày 5 lượt free, thêm 5 lượt tốn vé cùng bậc. Mảnh vé ra khi câu được cá
+const RRFREE=5,RRPAID=5,VMNEED=10,VEUP=3;
 const QXU=[3,8,18,45],QVAY=[6,14,30,70],QNG=[1,3,7,18],QSH=[2,3,5,10],ZT=ZONES.map((z,i)=>ZORDER.indexOf(i));
 const zCommon=z=>FISH.filter(f=>f[2]===z&&!f[9]);
 const zAvg=z=>{let s=0,t=0;for(const f of zCommon(z)){s+=priceOf(f,f[3]+(f[4]-f[3])*.37)*f[5];t+=f[5]}return s/t};
@@ -2048,6 +2048,8 @@ const rrDay=()=>{const t=new Date(),d=`${t.getFullYear()}-${t.getMonth()+1}-${t.
 const rrKind=d=>{const r=rrDay();return r.f<RRFREE?'free':r.p<RRPAID&&G.ve[d]>0?'paid':''};
 const qReroll=(z,d)=>{const b=offers(z),old=b[d],kind=rrKind(d);if(!old||!kind)return '';const r=rrDay();if(kind==='free')r.f++;else{r.p++;G.ve[d]--}
  const same=q=>q.k===old.k&&q.m===old.m&&q.f===old.f;let q=mkQ(z,d);for(let i=0;i<12&&same(q);i++)q=mkQ(z,d);b[d]=q;return kind};
+// mảnh vé theo hạng cá: Sử thi chắc chắn 5, Truyền thuyết chắc chắn 10, còn lại 35% ra 1–4 mảnh
+const vmDrop=r=>r>=5?10:r===4?5:R()<.35?1+(R()*4|0):0;
 // ghép vé: bậc 0 từ mảnh, bậc trên từ 3 vé bậc dưới
 const veMake=d=>{if(d===0){if(G.vm<VMNEED)return false;G.vm-=VMNEED}else{if(G.ve[d-1]<VEUP)return false;G.ve[d-1]-=VEUP}G.ve[d]++;return true};
 // một con vừa lên bờ: trả về danh sách nhiệm vụ nhích được
@@ -2058,7 +2060,7 @@ const qFail=()=>{for(const q of G.qa)if(q.k==='streak'&&q.z===G.zone&&!qDone(q))
 const qTake=(z,d)=>{const b=offers(z);if(G.qa.length>=QMAX||!b[d])return false;G.qa.push(b[d]);b[d]=null;return true};
 // kinh nghiệm khi trả nhiệm vụ
 const qXp=q=>Math.round([40,90,200,450][q.d]*(1+.6*ZT[q.z]));
-const qEnd=(id,claim)=>{const i=G.qa.findIndex(q=>q.id===id),q=G.qa[i];if(!q||claim&&!qDone(q))return null;G.qa.splice(i,1);if(claim){G.xu+=q.r;G.vay+=q.v;G.ngoc+=q.g;G.sh[q.s]+=q.sn;G.xp+=qXp(q);q.vm=R()<VMDROP[q.d]?1:0;G.vm+=q.vm}offers(q.z);return q};
+const qEnd=(id,claim)=>{const i=G.qa.findIndex(q=>q.id===id),q=G.qa[i];if(!q||claim&&!qDone(q))return null;G.qa.splice(i,1);if(claim){G.xu+=q.r;G.vay+=q.v;G.ngoc+=q.g;G.sh[q.s]+=q.sn;G.xp+=qXp(q)}offers(q.z);return q};
 // ===== THẺ NHÂN VẬT VÀ Ô NHIỆM VỤ Ở GÓC =====
 const qLine=q=>`<div class="q ${qDone(q)?'ok':''}" style="--c:${DIFF[q.d][1]}"><b>${DIFF[q.d][0]}</b>${qTxt(q)}<em>${Math.min(q.n,q.m)}/${q.m}</em><u><i style="width:${clamp(q.n/q.m)*100}%"></i></u>${qDone(q)?'<strong>✓ Xong! Đem trả Chú Bảy</strong>':q.z!==G.zone?`<small>Phải câu ở ${ZONES[q.z][0]}</small>`:''}</div>`;
 const HUD=()=>{const L=lvOf(G.xp);$('lv').textContent=L.l;$('mapn').textContent=mapName(G.zone);$('pname').textContent=G.name;$('xpbar').style.width=L.cur/L.need*100+'%';$('xptxt').textContent=`Cấp ${L.l} · ${fmt(L.cur)}/${fmt(L.need)} KN`;$('qdot').hidden=!G.qa.some(qDone);$('ql').innerHTML=G.qa.map(qLine).join('')||'<div class="q">Chưa nhận nhiệm vụ nào</div>'};
@@ -2352,10 +2354,10 @@ const snapLine=broke=>{if(!F)return;me.updateMatrixWorld(true);const A=rod.tip.g
  noise(.09,.55,9000,2500);beep(1900,.2,'sawtooth',.14,140);if(broke){noise(.3,.4,1400,200,.05);beep(140,.35,'square',.1,60,.04)}shake=1.2;flash=.3;puff(A,broke?2.4:1.1,'#ffffff',.3);after(.36,()=>buzz(70,255))};
 // kéo cá bay lên bờ
 const haul=()=>{const f=F;wear(G.rod,.4+2.2*clamp(f.w/loadOf()));f.L=Math.max(f.L,2.8);f.o.scale.setScalar(f.L);caught={...f,t:0,p0:f.o.position.clone(),r0:f.o.rotation.clone(),dn:0,rare:!calm&&(rarOf(f.f)>=3||!G.dex[f.f[0]])};later.length=0;go('haul');say('LÊN BỜ!','',false,1.2);home.copy(me.position);splash(f.o.position,clamp(f.L*.5,1.5,6));flash=.5;shake=1;slow=.4;slowT=.6;boom();plop(1.3);buzz(220,255);[392,523,659,784].forEach((h,i)=>beep(h,.3,'triangle',.14,h,i*.1))};
-const land=()=>{const r0=dexReady(),{f,w}=caught,wr=+w.toFixed(2),p=priceOf(f,wr),old=G.dex[f[0]]||0,rec=w>old,rr0=rarOf(f),zt=ZT[G.zone],va=[2,3,5,8,25,70][rr0]+zt*2,ng=[R()<.35?1:0,1,2,4,14,45][rr0]+(rr0&&zt>1?1:0);G.vay+=va;G.ngoc+=ng;if(rec)G.dex[f[0]]=w;
+const land=()=>{const r0=dexReady(),{f,w}=caught,wr=+w.toFixed(2),p=priceOf(f,wr),old=G.dex[f[0]]||0,rec=w>old,rr0=rarOf(f),zt=ZT[G.zone],vm=vmDrop(rr0),va=[2,3,5,8,25,70][rr0]+zt*2,ng=[R()<.35?1:0,1,2,4,14,45][rr0]+(rr0&&zt>1?1:0);G.vay+=va;G.ngoc+=ng;G.vm+=vm;if(rec)G.dex[f[0]]=w;
  const xp=xpFish(f),l0=lvOf(G.xp).l;G.xp+=xp;const l1=lvOf(G.xp).l;caught.lvup=l1>l0?[l0,l1]:null;G.bag.push([f[0],wr]);
  const qq=qHit(f,w),qd=qq.some(qDone)?' Xong nhiệm vụ, đem trả Chú Bảy.':qq.length?` Nhiệm vụ: ${qq.map(q=>q.n+'/'+q.m).join(', ')}.`:'',dr=dexReady().find(k=>!r0.includes(k)),rm=(dr?` Đủ loài ghép ${RODS[dr][0]}, ra Bác Năm!`:'')+(broken(G.rod)?' Cần vừa gãy, nhớ sửa.':'');save();HUD();go('won');say('');
- $('gN').textContent=f[0];$('gW').textContent=kg(w)+' cân';$('gP').textContent=(w>=10000?'Vạn cân! ':!old?'Loài mới trong sổ cá. ':rec?'Kỷ lục mới. ':'')+`Đáng giá ${fmt(p)} xu. +${fmt(xp)} KN, ${va} vảy${ng?`, ${ng} ngọc`:''}.`+(l1>l0?` Lên cấp ${l1}!`:'')+qd+rm;const nw=!old||!!f[9];caught.neu=nw;$('gC').hidden=false;$('gB').textContent='Bỏ vào túi';if(nw)party(f,caught.L,!!old);after(nw?2.9:.5,()=>{if(st==='won'){$('win').hidden=false;$('gB').focus()}});[523,659,784,1047].forEach((h,i)=>beep(h,.35,'square',.07,h,.15+i*.12))};
+ $('gN').textContent=f[0];$('gW').textContent=kg(w)+' cân';$('gP').textContent=(w>=10000?'Vạn cân! ':!old?'Loài mới trong sổ cá. ':rec?'Kỷ lục mới. ':'')+`Đáng giá ${fmt(p)} xu. +${fmt(xp)} KN, ${va} vảy${ng?`, ${ng} ngọc`:''}${vm?`, ${vm} mảnh vé`:''}.`+(l1>l0?` Lên cấp ${l1}!`:'')+qd+rm;const nw=!old||!!f[9];caught.neu=nw;$('gC').hidden=false;$('gB').textContent='Bỏ vào túi';if(nw)party(f,caught.L,!!old);after(nw?2.9:.5,()=>{if(st==='won'){$('win').hidden=false;$('gB').focus()}});[523,659,784,1047].forEach((h,i)=>beep(h,.35,'square',.07,h,.15+i*.12))};
 $('gB').onclick=()=>{if(!caught)return;$('win').hidden=true;$('photo').hidden=true;endParty();const dm=caught.demo,up=caught.lvup;kill(caught.o);caught=null;me.position.copy(home);if(dm){idle();return open('dex')}idle();if(up){const z=ZORDER.find((i,k)=>ZLV[k]>up[0]&&ZLV[k]<=up[1]);say('Lên cấp '+up[1]+'!',z===undefined?'':'Đủ cấp tới '+ZONES[z][0],false,3.5);[523,659,784,1047,1319].forEach((h,i)=>beep(h,.3,'square',.08,h,i*.09))}};
 // ===== ĂN MỪNG LOÀI MỚI =====
 const RAR=[['Thường','#7fe3ff',1],['Hiếm','#4d9bff',2],['Quý hiếm','#c765ff',3],['Siêu hiếm','#ffb01f',4],['Sử thi','#ff3f6e',5],['Truyền thuyết','#ffe35a',6]];
@@ -2467,7 +2469,7 @@ bay:()=>{const full=G.qa.length>=QMAX,rew=q=>`<div class="st"><span>${cost(q.r)}
  const mine=G.qa.map(q=>card(q,ZONES[q.z][0],`<div class="meter" style="--k:${DIFF[q.d][1]}"><b style="width:${clamp(q.n/q.m)*100}%"></b></div><p class="hint">${qDone(q)?'Xong rồi.':`Tiến độ ${q.n}/${q.m}${q.z===G.zone?'':', phải câu ở '+ZONES[q.z][0]}${q.k==='streak'?'. Cá sổng là đếm lại từ đầu':''}`}</p>`,qDone(q)?btn('qget',q.id,'Trả',false,'g'):btn('qdrop',q.id,'Bỏ',false,'sub'),qDone(q)?'ok':'')).join('');
  const rr=rrDay(),free=RRFREE-rr.f,paid=RRPAID-rr.p,
   take=(q,d)=>{const k=rrKind(d);return `<div class="qb">${btn('qtake',d,full?'Đủ '+QMAX:'Nhận',full)}${btn('qroll',d,k==='paid'||!free&&paid?`↻ Đổi · 1 vé`:'↻ Đổi',!k,'sub')}</div>`},
-  tickets=`<h4 class="sec">Vé đổi nhiệm vụ</h4><p class="hint">Trả nhiệm vụ có hên được mảnh vé. Đổi nhiệm vụ tốn vé cùng bậc khi hết lượt free.</p><div class="ves">${DIFF.map((x,d)=>`<div class="ve" style="--c:${x[1]}"><b>${G.ve[d]}</b><span>Vé ${x[0].toLowerCase()}</span>${btn('vemake',d,d?`Ghép ${VEUP} vé ${DIFF[d-1][0].toLowerCase()}`:`Ghép ${VMNEED} mảnh`,d?G.ve[d-1]<VEUP:G.vm<VMNEED)}</div>`).join('')}</div><p class="hint">Mảnh vé đang có: <b>${G.vm}</b></p>`;
+  tickets=`<h4 class="sec">Vé đổi nhiệm vụ</h4><p class="hint">Câu cá có hên được mảnh vé (Sử thi chắc chắn 5, Truyền thuyết 10). Đổi nhiệm vụ tốn vé cùng bậc khi hết lượt free.</p><div class="ves">${DIFF.map((x,d)=>`<div class="ve" style="--c:${x[1]}"><b>${G.ve[d]}</b><span>Vé ${x[0].toLowerCase()}</span>${btn('vemake',d,d?`Ghép ${VEUP} vé ${DIFF[d-1][0].toLowerCase()}`:`Ghép ${VMNEED} mảnh`,d?G.ve[d-1]<VEUP:G.vm<VMNEED)}</div>`).join('')}</div><p class="hint">Mảnh vé đang có: <b>${G.vm}</b></p>`;
  return `<h4 class="sec">Đang làm ${G.qa.length}/${QMAX}</h4>${mine||'<p class="hint">Chưa nhận cái nào.</p>'}<h4 class="sec">Nhiệm vụ ở ${ZONES[G.zone][0]}</h4><p class="hint">Hôm nay còn đổi: <b>${free}</b> lượt free, <b>${paid}</b> lượt bằng vé.</p>`+offers(G.zone).map((q,d)=>q?card(q,'','',take(q,d)):`<p class="hint">Nhiệm vụ ${DIFF[d][0].toLowerCase()} ở vùng này đang làm.</p>`).join('')+tickets},
 nam:()=>{if(tab===2)return `<h4 class="sec">Theo sổ cá, không nộp cá</h4>${Object.keys(DEXROD).map(k=>dexRow(+k)).join('')}<h4 class="sec">Cần linh thú, ghép bằng mảnh</h4>`+Object.keys(CRAFT).map(k=>{k=+k;const have=G.have[k],[el,need]=CRAFT[k],n=G.sh[el],fee=RODS[k][1];return rodRow(k,have?'':`<div class="st">${shd(el,`Mảnh ${SHN[el]} ${fmt(n)}/${fmt(need)}`)}<span class="${G.xu<fee?'lack':''}">phí ${cost(fee)}</span></div><div class="meter" style="--k:${SHC[el]}"><b style="width:${clamp(n/need)*100}%"></b></div>`,btn('craft',k,have?'Đã có':'Ghép',have||n<need||G.xu<fee))}).join('');
  if(tab===1)return SKILLS.map((s,i)=>{const l=G.skills[i];if(!l)return '';const u=upSk(i),mx=l>=MAXL,nx=[['5 tia sét','8 tia sét'],['dây không căng 2,5 giây','dây không căng 4,5 giây'],['2 quả núi','3 quả núi'],['2 con rồng','3 con rồng'],['170 cây cần','260 cây cần'],['2 bàn tay','3 bàn tay']][i],th=thuc(l);return `<div class="row sk${th}">${svg(s[5])}<div><h3>${s[0]}<small>cấp ${l}${thucName(th)}</small></h3>${pips(l)}<p>${i===1?'':`Sát thương ${100+8*(l-1)}%${mx?'':` → ${100+8*l}%`}. `}${th<2?`Cấp ${th?10:5}: ${nx[th]}.`:'Đã đạt thức cuối: '+nx[1]+'.'}</p>${mx?'':`<div class="st"><span class="${G.xu<u.xu?'lack':''}">${cost(u.xu)}</span>${matTag('ngoc',u.ngoc,G.ngoc)}</div>`}</div>${btn('usk',i,mx?'Tối đa':'Nâng',mx||G.xu<u.xu||G.ngoc<u.ngoc)}</div>`}).join('');
@@ -2523,7 +2525,7 @@ $('list').onclick=e=>{const b=e.target.closest('button');if(!b||!b.dataset.k)ret
  if(k==='qdrop')qEnd(i,false);
  if(k==='qroll'){const kind=qReroll(G.zone,i);if(!kind)return;nk='ok';note=kind==='paid'?`Đã đổi, tốn 1 vé ${DIFF[i][0].toLowerCase()}.`:`Đã đổi nhiệm vụ. Còn ${RRFREE-rrDay().f} lượt free hôm nay.`;save();render();beep(880,.08);beep(1175,.12,'triangle',.1,1175,.08);return}
  if(k==='vemake'){if(!veMake(i))return;nk='ok';note=`Ghép được 1 vé ${DIFF[i][0].toLowerCase()}.`}
- if(k==='qget'){const l0=lvOf(G.xp).l,q=qEnd(i,true);if(!q)return;const l1=lvOf(G.xp).l;nk='ok';note=`Nhận ${cost(q.r)}, ${q.v} vảy, ${q.g} ngọc, ${q.sn} mảnh ${SHN[q.s]}, +${fmt(qXp(q))} KN.`+(q.vm?' Hên quá, được 1 mảnh vé!':'')+(l1>l0?` Lên cấp ${l1}!`:'');[659,880,1175].forEach((h,j)=>beep(h,.25,'square',.08,h,j*.08))}
+ if(k==='qget'){const l0=lvOf(G.xp).l,q=qEnd(i,true);if(!q)return;const l1=lvOf(G.xp).l;nk='ok';note=`Nhận ${cost(q.r)}, ${q.v} vảy, ${q.g} ngọc, ${q.sn} mảnh ${SHN[q.s]}, +${fmt(qXp(q))} KN.`+(l1>l0?` Lên cấp ${l1}!`:'');[659,880,1175].forEach((h,j)=>beep(h,.25,'square',.08,h,j*.08))}
  if(k==='wipe'){if(!wipe){wipe=true;return render()}wipe=false;keepOld();load(fresh());setRod();buildZone()}
  beep(660,.15);beep(990,.2,'triangle',.12,990,.1);save();HUD();actLabel();render()};
 // ===== SAO LƯU: cả tiến trình nén thành một chuỗi chữ, dán lại là về như cũ =====
@@ -2754,7 +2756,7 @@ if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data||{});
 </script></body></html>
 
 <script>
-window.__ver=9;
+window.__ver=10;
 window.__ok=function(){return window.game&&window.game.ready()?1:0};
 window.__back=function(){var g=function(i){return document.getElementById(i)};if(!g('photo').hidden){g('phClose').click();return 1}if(!g('shop').hidden){g('bClose').click();return 1}var m=!g('nav').hidden?['nav','bMenu']:!g('ql').hidden?['ql','qbtn']:0;if(m){g(m[0]).hidden=true;g(m[1]).setAttribute('aria-expanded','false');return 1}return g('win').hidden?0:1};
 </script>
