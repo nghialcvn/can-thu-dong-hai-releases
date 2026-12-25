@@ -291,9 +291,9 @@ const SHOPN=5,CRAFT={11:[0,30],12:[1,30],13:[2,30],14:[3,30]};
 const DEXROD={5:[5,15,{3:1}],6:[2,16,{4:1}],7:[3,17,{4:2}],8:[4,17,{5:1}],9:[6,18,{4:1,5:1}],10:[7,20,{}]};
 const SHN=['Thanh Long','Bạch Hổ','Chu Tước','Huyền Vũ'],SHC=['#4ac8ff','#f0f4ff','#ff6a3a','#4ae0a0'];
 // nội tại riêng của từng cần
-const TRAIT=['Dẻo: lực dây tăng chậm hơn 12%','Linh khí: hồi khí khỏe hơn cần sắt và cần xương','Chắc tay: vùng xanh rộng hơn','Khắc cá lớn: thêm 25% lực với cá từ 1.000 cân','Nanh rồng: 15% cơ hội chí mạng, gấp 2,5 lần','Trấn hải: cá vùng ngắn hơn 35%','Lôi kích: cứ 4 giây tự giáng một tia sét','Nghìn cân: cá càng nặng, lực kéo càng mạnh',
-'Hàn băng: cứ 7 giây đóng băng cá 1,5 giây','U minh: cá lâu mới vùng lại, thời gian êm dài hơn 50%','Tinh hà: mọi chiêu mạnh thêm 30%',
-'Long khí: hồi khí nhanh nhất trong các cần','Hổ phách: 20% cơ hội chí mạng, gấp 2,5 lần','Niết bàn: mỗi trận được cứu một lần khỏi đứt dây','Huyền giáp: lực dây tăng chậm hơn 30%'];
+const TRAIT=['Dẻo: lực dây tăng chậm hơn 12%','Linh khí: hồi khí khỏe hơn cần sắt và cần xương','Chắc tay: vùng xanh rộng hơn','Khắc cá lớn: thêm 12,5% lực với cá từ 1.000 cân','Nanh rồng: 15% cơ hội chí mạng, gấp 1,75 lần','Trấn hải: cá vùng ngắn hơn 35%','Lôi kích: cứ 4 giây tự giáng một tia sét','Nghìn cân: cá càng nặng, lực kéo càng mạnh',
+'Hàn băng: cứ 7 giây đóng băng cá 1,5 giây','U minh: cá lâu mới vùng lại, thời gian êm dài hơn 50%','Tinh hà: mọi chiêu mạnh thêm 15%',
+'Long khí: hồi khí nhanh nhất trong các cần','Hổ phách: 20% cơ hội chí mạng, gấp 1,75 lần','Niết bàn: mỗi trận được cứu một lần khỏi đứt dây','Huyền giáp: lực dây tăng chậm hơn 30%'];
 // cường hóa: tỉ lệ thành công khi đang ở cấp l (0 → 9). Cấp 4, 7, 9 là mốc: thất bại không tụt cấp
 const MAXL=10,UPP=[100,95,90,80,70,60,50,40,30,15],SAFE=[1,0,0,0,1,0,0,1,0,1];
 const RTIER=[0,1,2,3,4,5,6,7,8,9,10,5,6,7,8],UPB=[300,300,1800,9000,40000,120000,400000,900000,2000000,3000000,4000000,150000,350000,700000,1400000];
@@ -340,7 +340,8 @@ const FISH=[['Cá trích bạc','fish',0,.3,1.5,10,14,'#4a6478','#e4eaec'],['Cá
 // Long Cung
 ['Cá ngọc bích','fish',10,.03,.22,10,.9,'#0a6a4a','#b8ffd8'],['Sứa lưu ly','jelly',10,.05,.28,9,1,'#2a7ac8','#c8f0ff'],['Cua tướng quân','crab',10,.06,.3,8,1.1,'#8a1a1a','#ffb080'],['Chép hóa rồng','koi',10,.1,.4,6,1.7,'#d8441a','#fff0c8'],['Mực thư đồng','squid',10,.12,.45,5,2,'#1a1a3a','#8a9ad8'],['Tiên ngư công chúa','lion',10,.2,.55,4,3,'#c83a6a','#ffe0ec'],['Rùa thừa tướng','turtle',10,.25,.65,3,3.5,'#1a4a3a','#d8c878'],['Kỳ lân thủy cung','whale',10,.45,.8,.8,7,'#b8d0e8','#ffffff'],['Long Nữ','dragon',10,.6,.95,.5,12,'#c86aa8','#fff0fa',4,'','#ff9ae0'],['Long Vương Đông Hải','dragon',10,.85,1.2,.1,28,'#0a5aa8','#ffe890',5,'','#3ad8ff']];
 const lift=f=>({seahorse:.43,jelly:.4,octo:.27,crab:.2,croc:.19,turtle:.14}[f[1]]||.13);
-const hpOf=w=>26*w**.45,priceOf=(f,w)=>Math.max(5,Math.round(f[6]*w**.55)),lenOf=w=>clamp(1.5*w**.255,1.3,24);
+// SKILLK: sức của chiêu, linh thú và nội tại gây sát thương. PULLK: lực kéo của cá
+const SKILLK=.5,PULLK=1.5,hpOf=w=>260*w**.45,priceOf=(f,w)=>Math.max(5,Math.round(f[6]*w**.55)),lenOf=w=>clamp(1.5*w**.255,1.3,24);
 // độ trâu của cá theo vùng và theo hạng
 const ZHP=[1,1.1,1.35,1.7,2.2,1.2,2.5,3,1.2,1.5,1.9],THP=[1,1,1,1,1.3,1.6];
 // ===== CẤP NHÂN VẬT VÀ TÚI CÁ =====
@@ -1752,6 +1753,8 @@ function buildZone(){sail=null;skiffI=-1;wob.length=0;U.tint.value.set(1,1,1);U.
 // mưa bão
 const rainM=(()=>{const p=[],c=[];for(let i=0;i<900;i++){const x=rnd(-20,20),y=rnd(0,24),z=rnd(-20,20),l=rnd(.7,1.3),a=rnd(.12,.42);p.push(x,y,z,x+.09*l,y+l,z);c.push(.82,.9,1,a,.82,.9,1,0)}const g=new THREE.BufferGeometry;g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('color',new THREE.Float32BufferAttribute(c,4));const o=new THREE.LineSegments(g,new THREE.LineBasicMaterial({vertexColors:true,transparent:true,depthWrite:false}));o.frustumCulled=false;o.renderOrder=3;return o})(),rainB=rainM.clone();scene.add(rainM,rainB);
 // ===== TRẠNG THÁI =====
+// thả nút quăng thì xoay một vòng lấy đà (SPIN giây) rồi mới buông dây
+const SPIN=.75;let spinT=9;
 let st='idle',T=0,hold=false,power=0,timer=0,F=null,bait=-1,mt=0,T0=0,dir=PI,yaw=0,pit=.3,zoom=1,walk=0,wk=0,bob=V(),cast0=V(),caught=null,shake=0,flash=0,slow=1,slowT=0,home=V(0,0,-22.4),sway=0,jx=0,jy=0,poseT=0,castDir=PI,amb=null,ambT=3;
 const cd=SKILLS.map(()=>0),keys={};me.position.set(0,GY,-22.4);
 const camP=V(0,6,-12),camL=V(0,2,-30);
@@ -2418,7 +2421,7 @@ const BUILD={3:f=>reaper(f),4:f=>dragon(4,f),5:f=>monkey(f),6:f=>thunder(f),7:f=
 // ---- xem thử: một trận giả tự đánh, không cộng xu, không tính nhiệm vụ hay sổ cá
 const demoSpirit=(i,lv)=>{if(st!=='idle'||demoF||!SPIRITS[i]||G.rod!==i)return;$('shop').hidden=true;
  demoF={f:lv>=10?2:1,pos:me.position.clone(),dir,yaw,end:0,t:0};setSpirit();
- me.position.set(0,GY,-22.4);dir=castDir=PI;yaw=0;bob.set(0,0,-39);bobT=T;bobR=0;timer=.8;go('wait');
+ me.position.set(0,GY,-22.4);dir=castDir=PI;yaw=0;bob.set(0,0,-39);bobT=T;bobR=0;nibStart();nib.left=0;timer=.8;go('wait');
  say('Xem thử '+SPIRITS[i][demoF.f-1],`Cá cắn câu đủ ${SPWAIT} giây thì linh thú mới phóng ra khỏi cần`,false,3);beep(392,.4,'triangle',.12,784)};
 const demoEnd=()=>{const m=demoF;if(F){const o=F.o,p=o.position.clone(),h=castDir;splash(p,clamp(F.L*.3,.5,3));fx(null,1.1,k=>{o.position.set(p.x+Math.sin(h)*k*18,p.y+Math.sin(k*PI*1.3)*3-k*6,p.z+Math.cos(h)*k*18);if(k>=1)kill(o)})}
  demoF=null;spUsed=true;if(spir){spir.t=-1;spir.root.visible=false}setSpirit();me.position.copy(m.pos);dir=m.dir;yaw=m.yaw;idle();open(scr,tab)};
@@ -2473,10 +2476,10 @@ const spImpact=(s,p)=>{const c=SPK[s.i].c,sc=clamp(s.sc*s.size*.3,.8,7),top=p.cl
   case 12:for(let i=-1;i<=1;i++){const q=top.clone().add(camRU()[0].multiplyScalar(i*sc*.42));slash(q.add(V(sc*.55,-sc*.2,0)),sc*1.25,c,2.55,-1.55,.4,sc*.17,.03*(i+1))}break;
   case 13:motes(top,44,'#ff6a10',sc*.7,sc*2.2,.9,sc*.9);motes(top,24,'#ffd23a',sc*.4,sc*3,.7);shock(top,sc*3,'#ff8a20',.55,.08);break;
   case 14:for(let i=0;i<4;i++)ring(p.clone().setY(0),2+i*2.4,c,.9,.25+i*.1);splash(p,clamp(sc*.8,1,3.5));break}};
-const spDmg=f=>pull()*(f===2?10:6);
-const spHit=s=>{const K=SPK[s.i],o=F.o,up=s.f===2?1.4:1;let dm=spDmg(s.f);if(K.s==='crit'&&R()<K.v*2)dm*=1.6;dmg(dm,true);
+const spDmg=f=>pull()*(f===2?10:6)*SKILLK;
+const spHit=s=>{const K=SPK[s.i],o=F.o,up=s.f===2?1.4:1;let dm=spDmg(s.f);if(K.s==='crit'&&R()<K.v*2*SKILLK)dm*=1.6;dmg(dm,true);
  spImpact(s,o.position.clone());spray(o.position,60,clamp(F.L*.25,1,3),K.c,1);shake=Math.max(shake,s.f===2?1.5:1.1);flash=Math.max(flash,s.f===2?.28:.18);slow=.22;slowT=.16;boom();noise(.5,.3,3200,300);beep(170,.35,'sawtooth',.2,55);
- if(K.s==='stun')F.stun=Math.max(F.stun,K.v*2.5*up);if(K.s==='ten')F.ten=Math.max(0,F.ten-K.v*2.5*up);if(K.s==='khi')F.khi=Math.min(100,F.khi+K.v*3*up);if(K.s==='ease')F.ease=Math.max(F.ease||0,K.v*2.5*up);if(K.s==='zap'){zap(o.position.clone(),K.c);dmg(dm*.35,true)}};
+ const kv=K.v*up*SKILLK;if(K.s==='stun')F.stun=Math.max(F.stun,kv*2.5);if(K.s==='ten')F.ten=Math.max(0,F.ten-kv*2.5);if(K.s==='khi')F.khi=Math.min(100,F.khi+kv*3);if(K.s==='ease')F.ease=Math.max(F.ease||0,kv*2.5);if(K.s==='zap'){zap(o.position.clone(),K.c);dmg(dm*.35,true)}};
 // ---- chuyển động
 const spStart=s=>{spUsed=true;s.t=0;s.hit=false;s.roared=false;s.aim.copy(F.o.position);s.pos.copy(spTip());s.root.rotation.set(0,castDir,0);s.hist.length=0;s.tw=0;SPU.k.value=0;
  const e=$('sk');e.textContent=SPIRITS[s.i][s.f-1]+'!';e.className='sp';void e.offsetWidth;e.className='sp go';
@@ -2819,7 +2822,7 @@ $('eye').setAttribute('aria-pressed',fpv);$('eye').onclick=()=>{wake();setView(!
 const eyeAt=eye=>{me.head.getWorldPosition(eye);eye.y+=.3;eye.x+=Math.sin(dir)*.22+Math.cos(dir)*.2;eye.z+=Math.cos(dir)*.22-Math.sin(dir)*.2;return eye};
 const fpAim=(eye,look)=>{eyeAt(eye);
  if(st==='fight'&&F){const q=F.o.position,D=Math.hypot(q.x-eye.x,q.z-eye.z);look.set(q.x,q.y+D*.1+.3,q.z)}
- else if(st==='fly'||st==='wait'||st==='bite'){const q=st==='fly'?bobM.position:bob,D=Math.hypot(q.x-eye.x,q.z-eye.z);look.set(q.x,(st==='fly'?Math.max(0,q.y*.5):0)+D*.1,q.z)}
+ else if(st==='fly'||st==='wait'||st==='bite'){const q=st==='fly'&&!spinning()?bobM.position:bob,D=Math.hypot(q.x-eye.x,q.z-eye.z);look.set(q.x,(st==='fly'?Math.max(0,q.y*.5):0)+D*.1,q.z)}
  else{const c=Math.cos(fpPit);look.set(eye.x-Math.sin(yaw)*c*10,eye.y+Math.sin(fpPit)*10,eye.z-Math.cos(yaw)*c*10)}};
 // sau khi tạo dáng người: hiện đúng cần, bao, mái chèo
 const carryTick=()=>{const hold=holding(),row=rowing();rodBag.visible=!hold;if(rod)rod.visible=hold;paddle.visible=row;
@@ -2874,7 +2877,7 @@ const fpH=FPH.idle.slice(),RY=.08,LY=-.17;let gripL=0;
 function handPose(d,two){if(!me.hR)return;me.body.geometry=me.geos[0];
  if(!holding()){gripL=0;return}
  me.updateMatrixWorld(true);const fp=fpOn(),at3=V(),q=hQ();let at0,D,pR,pL;
- if(fp){const t=FPH[st==='fight'&&hold?'pull':st]||FPH.idle,k=Math.min(1,d*(st==='fly'?18:9));for(let i=0;i<6;i++)fpH[i]+=(t[i]-fpH[i])*k;
+ if(fp){const q0=PI+spinAng(),t=spinning()?[.26,-.2,.66,Math.sin(q0)*.62,.7,.34+Math.cos(q0)*.42]:FPH[st==='fight'&&hold?'pull':st]||FPH.idle,k=Math.min(1,d*(st==='fly'?18:9));for(let i=0;i<6;i++)fpH[i]+=(t[i]-fpH[i])*k;
   const sh=st==='fight'&&F?(F.mode==='surge'?.014:F.ten>85?.01:0):0,at=(x,y,z)=>V(x,y,-z).applyQuaternion(cam.quaternion);
   at0=eyeAt(V()).add(at(fpH[0]+rnd(-sh,sh),fpH[1]+rnd(-sh,sh)+Math.sin(T*1.9)*.006+Math.abs(Math.sin(wk))*.018*walk,fpH[2]));
   D=at(fpH[3],fpH[4],fpH[5]).normalize();const reel=at(...FPP.reel).multiplyScalar(rod.reelZ<0?-1:1);reel.addScaledVector(D,-reel.dot(D)).normalize();
@@ -2914,7 +2917,7 @@ let potCd=0;
 const drawPots=()=>{$('pots').innerHTML=demoF?'':POTS.map((p,i)=>G.pot[i]?`<button data-i="${i}" aria-label="${p[0]}">${svg(POTD)}<b>+${p[2]}%</b><small>×${G.pot[i]}</small></button>`:'').join('')};
 const drink=i=>{if(demoF||st!=='fight'||!F||F.hp<=0||potCd>0||!G.pot[i]||F.khi>=99.5)return;G.pot[i]--;potCd=1;F.khi=Math.min(100,F.khi+POTS[i][2]);save();drawPots();
  const h=$('kb').closest('.hb');h.classList.remove('drink');void h.offsetWidth;h.classList.add('drink');ring(me.position,3.5,'#6ad8ff',.7,.1);beep(520,.12,'triangle',.1,1040);beep(1040,.18,'sine',.07,1560,.1)};
-const cast=i=>{const s=SKILLS[i];if(demoF||st!=='fight'||!G.skills[i]||cd[i]>0||F.khi<s[2]||F.hp<=0)return;const lv=G.skills[i],th=thuc(lv);F.khi-=s[2];cd[i]=s[3]*(1-.03*(lv-1));const P=pull()*(1+.08*(lv-1))*(G.rod===10?1.3:1),me0=F,L=F.L,pos=()=>F&&F===me0?F.o.position.clone():null,hit=(t,k,big,f)=>after(t,()=>{const p=pos();if(p&&st==='fight'){f&&f(p);dmg(P*k,big)}});
+const cast=i=>{const s=SKILLS[i];if(demoF||st!=='fight'||!G.skills[i]||cd[i]>0||F.khi<s[2]||F.hp<=0)return;const lv=G.skills[i],th=thuc(lv);F.khi-=s[2];cd[i]=s[3]*(1-.03*(lv-1));const P=pull()*(1+.08*(lv-1))*(G.rod===10?1.15:1)*SKILLK,me0=F,L=F.L,pos=()=>F&&F===me0?F.o.position.clone():null,hit=(t,k,big,f)=>after(t,()=>{const p=pos();if(p&&st==='fight'){f&&f(p);dmg(P*k,big)}});
  if(th)say(['','Nhị Thức','Tam Thức'][th],'',false,1.1);$('sk').textContent=s[0];$('sk').classList.remove('go','sp','snap');void $('sk').offsetWidth;$('sk').classList.add('go');poseT=1;slow=.35;slowT=.35;puff(me.position.clone().setY(3),7,'#ffb02a',.5);ring(me.position,6,'#ffd23a',.7,.1);beep(220,.5,'sawtooth',.1,880);if(F.mode==='warn'||i===2){F.mode='calm';F.mt=rnd(1.6,2.6)}
  if(i===0)for(let k=0;k<[3,5,8][th];k++)hit(.35+k*.14,1.25,true,p=>zap(p));
  if(i===1){F.ten=Math.min(F.ten,42);F.ease=[0,2.5,4.5][th]+lv*.1;F.khi=Math.min(100,F.khi+lv);for(let k=0;k<4+th*3;k++)after(k*.12,()=>{const p=pos();if(p)ring(p,L*.8+3,'#7affc0',.9,.5+k*.8)})}
@@ -2970,8 +2973,13 @@ let demoI=0;const demo=f=>{if(st!=='idle')return;$('shop').hidden=true;home.copy
  $('gN').textContent=f[0];$('gW').textContent=kg(w)+' cân';$('gP').textContent='Bản xem thử, không tính vào sổ.';$('gC').hidden=true;$('gB').textContent='Đóng';party(f,L);after(2.9,()=>{if(st==='won'){$('win').hidden=false;$('gB').focus()}})};
 // ===== ĐIỀU KHIỂN =====
 const modal=()=>!$('shop').hidden||!$('win').hidden||!$('photo').hidden;
+// ---- quăng xoay vòng: cả người quay đúng một vòng, nhanh dần rồi buông
+const spinning=()=>st==='fly'&&spinT<SPIN,spinAng=()=>spinning()?PI*2*(spinT/SPIN)**1.5:0;
+// vệt sáng là cung tròn chạy theo phao, buông tay thì thu ngắn lại rồi tắt
+const castFx=()=>{const rb=new Ribbon(40,'#9adfff',1),m={a:0,r:0,y:0,n:0};rb.o.own=1;rb.o.renderOrder=3;rb.o.visible=false;fx(rb.o,SPIN+.3,k=>{const t=k*(SPIN+.3),c=me.position;if(spinning()){const p=bobM.position;m.a=Math.atan2(p.x-c.x,p.z-c.z);m.r=Math.hypot(p.x-c.x,p.z-c.z);m.y=p.y-c.y;m.n=Math.min(spinAng(),4.6)}const n=m.n*clamp((SPIN+.3-t)/.3);rb.o.visible=n>.2;if(!rb.o.visible)return;
+ rb.set(Array.from({length:40},(_,i)=>{const u=i/39,a=m.a-u*n;return V(c.x+Math.sin(a)*m.r,c.y+m.y-u*.7,c.z+Math.cos(a)*m.r)}),u=>(.07*(1-u)+.004)*(fpOn()?.4:1));rb.o.material.opacity=.75*clamp((1-k)*3)})};
 const down=()=>{wake();if(modal())return;if(demoF)return demoEnd();if(st==='idle'){if(!canCast())return;if(broken(G.rod))return needFix();closeMenus();power=0;T0=T;if(sail)aimBoat();const p=me.position,land=(k,m)=>landR(p.x+Math.sin(dir)*k,p.z+Math.cos(dir)*k)<m;if(land(11,2)||land(16,3))dir=Math.hypot(p.x,p.z-ISZ)<1?PI:Math.atan2(p.x,p.z-ISZ);castDir=dir;yaw=dir-PI;go('charge');say('','Thả tay ở vạch cam để gặp cá hiếm')}else if(st==='bite')hook(nib&&nib.f,nib&&nib.w);else if(st==='wait')return strike();hold=true;$('act').classList.add('dn')};
-const up=()=>{if(!hold||demoF)return;hold=false;$('act').classList.remove('dn');if(st==='charge'){bob.copy(castAt(castDir,11+power*13));timer=0;poseT=0;go('fly');say(power>.84?'Hoàn hảo!':'','',false,1);noise(.35,.12,3000,600)}};
+const up=()=>{if(!hold||demoF)return;hold=false;$('act').classList.remove('dn');if(st==='charge'){bob.copy(castAt(castDir,11+power*13));timer=0;poseT=0;go('fly');spinT=0;castFx();say(power>.84?'Hoàn hảo!':'','',false,1);noise(.7,.05,300,1500)}};
 $('act').addEventListener('pointerdown',e=>{e.preventDefault();down()});
 let drag=null;$('view').addEventListener('pointerdown',e=>{wake();if(st==='bite'||st==='fight'){if(!demoF)down();return}drag=[e.pointerId,e.clientX,e.clientY]});
 addEventListener('pointermove',e=>{if(drag&&e.pointerId===drag[0]){yaw-=(e.clientX-drag[1])*.006;if(fpOn())fpPit=clamp(fpPit-(e.clientY-drag[2])*.004,-.75,.45);else pit=clamp(pit+(e.clientY-drag[2])*.004,.08,1);drag[1]=e.clientX;drag[2]=e.clientY}if(e.pointerId===jid)jm(e)});
@@ -3235,7 +3243,10 @@ function update(d,rd){T+=d;U.t.value+=d;music(rd);for(let i=later.length-1;i>=0;
   const a=$('act'),off=!canCast();if(a.hidden!==off){a.hidden=off;if(!off)actLabel()}baitUI(off);
   let who='',bd=1;const try1=(w,x,z,r)=>{const k=Math.hypot(p.x-x,p.z-z)/r;if(k<bd){bd=k;who=w}};if(sail)who='dock';else{for(const o of FOLK)try1(o[0],o[3],o[4],o[5]);try1('boat',1.4,boatP.z,2.4);try1(G.boat<0?'buyboat':'row',-1.4,MOOR.z,2.6)}const n=$('near');if(n.hidden===!!who)n.hidden=!who;if(who&&n.dataset.t!==who){n.dataset.t=who;n.textContent={dock:'Về bến',boat:'Đi map khác',row:'Ra khơi',buyboat:'Mua thuyền'}[who]||'Gặp '+FOLK.find(o=>o[0]===who)[1]}}
  if(st==='charge'){power=.5-.5*Math.cos((T-T0)*2.7);$('pow').firstElementChild.style.left=`calc(${power*100}% - ${power*8}px)`}
- if(st==='fly'){timer+=d*1.7;const k=clamp((timer-.25)/1);rod.tip.getWorldPosition(cast0);const e={x:mix(cast0.x,bob.x,k),z:mix(cast0.z,bob.z,k)};bobM.position.set(e.x,mix(cast0.y,waveH(bob.x,bob.z),k)+Math.sin(k*PI)*5,e.z);bobM.rotation.set(T*9,0,T*5);bobM.scale.setScalar(1.1);if(k>=1){splash(bob,.32);plop(.6);timer=rnd(1.6,3.6);bobT=T;bobR=0;curSpot=spotAt(bob.x,bob.z);nibStart();timer*=curSpot&&curSpot.fast||1;go('wait');if(curSpot){say(`Trúng chỗ ${curSpot.n}!`,curSpot.tip,false,2.4);beep(988,.12,'triangle',.1,1318);beep(1318,.2,'triangle',.1,1568,.12)}else say('','Chờ cá cắn câu',false,2)}}
+ if(spinning()){spinT+=d;// phao văng theo đầu cần, hơi tụt lại phía sau
+  const A=rod.tip.getWorldPosition(cast0),c=me.position,x=A.x-c.x,z=A.z-c.z,a=Math.atan2(x,z)-.95,r=Math.min(3.6,Math.hypot(x,z)*1.05);bobM.position.set(c.x+Math.sin(a)*r,Math.min(A.y-.5,c.y+2.2+spinT/SPIN),c.z+Math.cos(a)*r);bobM.rotation.set(T*7,0,T*4);bobM.scale.setScalar(.9);
+  if(spinT>=SPIN){timer=0;noise(.35,.12,3000,600)}}
+ else if(st==='fly'){timer+=d*1.7;const k=clamp((timer-.25)/1);rod.tip.getWorldPosition(cast0);const e={x:mix(cast0.x,bob.x,k),z:mix(cast0.z,bob.z,k)};bobM.position.set(e.x,mix(cast0.y,waveH(bob.x,bob.z),k)+Math.sin(k*PI)*5,e.z);bobM.rotation.set(T*9,0,T*5);bobM.scale.setScalar(1.1);if(k>=1){splash(bob,.32);plop(.6);timer=rnd(1.6,3.6);bobT=T;bobR=0;curSpot=spotAt(bob.x,bob.z);nibStart();timer*=curSpot&&curSpot.fast||1;go('wait');if(curSpot){say(`Trúng chỗ ${curSpot.n}!`,curSpot.tip,false,2.4);beep(988,.12,'triangle',.1,1318);beep(1318,.2,'triangle',.1,1568,.12)}else say('','Chờ cá cắn câu',false,2)}}
  if(st==='wait'){{const z=bobS(),up=clamp((T-bobT)*1.6),nb=Math.max(0,Math.sin(T*1.9+bob.x))**14,dip=nibDip();bobM.scale.setScalar(z);bobM.position.set(bob.x+Math.sin(T*31)*.03*z*dip,waveH(bob.x,bob.z)-(.02+.035*nb+.2*dip)*z,bob.z);bobM.rotation.set(mix(1.35,.06*Math.sin(T*1.7)+.3*dip,up*up*(3-2*up)),0,.07*Math.sin(T*1.3+1)+.25*dip*Math.sin(T*23));if((bobR-=d)<=0){bobR=1.5;ring(bobM.position,.55*z,'#dfeaf0',1.5,.03,ringT)}}if(nibTick(d)){timer=1.4;go('bite');spArm();say('Cắn câu!',baitBite(),true);beep(880,.15,'square',.12);beep(1175,.2,'square',.12,1175,.14);splash(bob,1);plop(1);buzz(90,255);after(.16,()=>buzz(90,255))}}
  if(st==='bite'){{const z=bobS(),q=Math.sin(T*17);bobM.scale.setScalar(z);bobM.position.set(bob.x+Math.sin(T*5)*.14*z,waveH(bob.x,bob.z)-(.33+.2*q)*z,bob.z+Math.cos(T*4)*.1*z);bobM.rotation.set(.25*Math.sin(T*9),0,.35*Math.sin(T*7));if((bobR-=d)<=0){bobR=.28;ring(V(bob.x,waveH(bob.x,bob.z),bob.z),.9*z,'#ffffff',.8,.03,ringT);spray(V(bob.x,waveH(bob.x,bob.z),bob.z),7,.35)}}if((timer-=rd)<=0)lose('Hụt rồi','Thấy chữ GIẬT là bấm liền')}
  if(st==='fight')fight(d);if(demoF)demoTick(d);
@@ -3249,39 +3260,39 @@ function update(d,rd){T+=d;U.t.value+=d;music(rd);for(let i=later.length-1;i>=0;
  if(!amb&&(ambT-=d)<=0&&st!=='fight'&&st!=='haul'){const L=FISH.filter(f=>f[2]===G.zone&&!f[9]&&!/jelly|crab|seahorse|skipper|turtle|octo|oar|sun/.test(f[1])),f=L[R()*L.length|0],a=yaw+PI+rnd(-.6,.6),r=rnd(46,78);amb={o:makeFish(f,rnd(6,13)),t:0,p:V(p.x+Math.sin(a)*r,0,p.z+Math.cos(a)*r),y:a+(R()<.5?0:PI)};scene.add(amb.o);splash(amb.p,2.5)}
  if(amb){amb.t+=d*.55;const k=amb.t,s=(k-.5)*16,L=amb.o.scale.x;amb.o.position.set(amb.p.x+Math.cos(amb.y)*s,Math.sin(k*PI)*L*.85-L*.25,amb.p.z-Math.sin(amb.y)*s);amb.o.rotation.set(0,amb.y,Math.cos(k*PI)*.9);amb.o.u.uT.value+=d*9;if(k>=1){splash(amb.o.position,3);kill(amb.o);amb=null;ambT=rnd(4,9)}}
  dimTo(rd);pose(d);carryTick();npcTick(d);camera(rd);if(st==='idle')tagTick();spotTagTick()}
-function fight(d){const f=F,o=f.o,p=me.position,P=pull()*(G.rod===3&&f.w>=1000?1.25:1)*(G.rod===7?1+Math.min(.5,Math.log10(f.w)*.1):1);f.stun=Math.max(0,f.stun-d);
- if((f.mt-=d)<=0){if(f.mode==='calm'){f.mode='warn';f.mt=.8;f.mv=one(f.moves);const M=MOVES[f.mv];say(M.warn,'',f.mv!=='dive',1.3);face(me.t,'shock');beep(520,.12,'square',.1);beep(f.mv==='dive'?390:520,.12,'square',.1,f.mv==='dive'?390:520,.17);buzz(35,140)}
+function fight(d){const f=F,o=f.o,p=me.position,P=pull()*(G.rod===3&&f.w>=1000?1.125:1)*(G.rod===7?1+Math.min(.25,Math.log10(f.w)*.05):1);f.stun=Math.max(0,f.stun-d);
+ if((f.mt-=d)<=0){if(f.mode==='calm'){f.mode='warn';f.mt=.7;f.mv=one(f.moves);const M=MOVES[f.mv];say(M.warn,'',f.mv!=='dive',1.3);face(me.t,'shock');beep(520,.12,'square',.1);beep(f.mv==='dive'?390:520,.12,'square',.1,f.mv==='dive'?390:520,.17);buzz(35,140)}
   else if(f.mode==='warn'){const M=MOVES[f.mv];f.mode='surge';f.mt=rnd(...M.dur)*(G.rod===5?.65:1);f.ju=0;f.beat=.15;say(M.say,'',f.mv!=='dive',.9);splash(o.position,clamp(f.L*.4,1,5));shake=.8;beep(90,.6,'sawtooth',.18,45);noise(.7,.28,2400,260);
    if(f.mv==='jump'){noise(.45,.2,600,3500);buzz(60,190)}else if(f.mv==='dive'){beep(240,.7,'sine',.12,55);buzz(260,130)}else buzz(130,220)}
-  else{f.mode='calm';f.mt=rnd(1.8,3.8)*(G.rod===9?1.5:1);say('Kéo!','',false,.8);face(me.t,'pull')}}
+  else{f.mode='calm';f.mt=rnd(1.8,3.8)*(G.rod===9?1.5:1);if(f.mv==='dive')f.ten=Math.min(f.ten,64);say('Kéo!','',false,.8);face(me.t,'pull')}}
  const su=f.mode==='surge',mv=su&&!f.stun?f.mv:'',za=G.rod===2?46:55,zb=G.rod===2?90:85,sw=f.ten>=za&&f.ten<=zb;
- if(G.rod===6&&(f.lk=(f.lk||4)-d)<=0){f.lk=4;zap(o.position.clone(),'#8ad8ff');dmg(P*1.7,true)}if(G.rod===8&&(f.ik=(f.ik||7)-d)<=0){f.ik=7;f.stun=Math.max(f.stun,1.5);for(let k=0;k<3;k++)ring(o.position.clone().setY(0),f.L*(.6+k*.3)+2,'#bfefff',.8,.4+k*.5);spray(o.position,40,clamp(f.L*.2,.8,3),'#dff6ff',.7);puff(o.position,f.L+3,'#aee4ff',.5);beep(1500,.25,'sine',.08,600)}
+ if(G.rod===6&&(f.lk=(f.lk||4)-d)<=0){f.lk=4;zap(o.position.clone(),'#8ad8ff');dmg(P*1.7*SKILLK,true)}if(G.rod===8&&(f.ik=(f.ik||7)-d)<=0){f.ik=7;f.stun=Math.max(f.stun,1.5);for(let k=0;k<3;k++)ring(o.position.clone().setY(0),f.L*(.6+k*.3)+2,'#bfefff',.8,.4+k*.5);spray(o.position,40,clamp(f.L*.2,.8,3),'#dff6ff',.7);puff(o.position,f.L+3,'#aee4ff',.5);beep(1500,.25,'sine',.08,600)}
  f.ease=Math.max(0,(f.ease||0)-d);
  // độ nhạy của dây: cần dẻo, đang được buông tơ, cá đang choáng
- const soft=(f.stun?.5:1)*(G.rod===0?.88:G.rod===14?.7:1)*(f.ease?0:1),mult=f.push*soft;
+ const soft=(f.stun?.5:1)*(G.rod===0?.88:G.rod===14?.7:1)*(f.ease?0:1),mult=f.push*soft*PULLK;
  // lực kéo lên máu cá: lúc êm thì trọn, ghì lúc nó lặn được sáu phần, giữ lúc nó quẫy được bốn phần
  const work=!mv?1:mv==='dive'?.6:mv==='thrash'?.4:0;
  if(hold){
   if(mv==='jump')f.ten+=92*mult*d;
   else if(mv==='thrash')f.ten+=34*mult*d;
   else if(mv==='dive'){// lặn thì dây căng dần tới một mức rồi đứng, ghì giữ không lo đứt
-   const top=clamp(70+14*f.push,68,92);if(soft)f.ten+=(top-f.ten)*Math.min(1,d*1.6*soft)}
+   const top=clamp(70+14*f.push,68,92);if(soft)f.ten+=(top-f.ten)*Math.min(1,d*1.6*soft*PULLK)}
   else f.ten+=21*mult*d;
-  if(work){const q=P*(sw?1.9:1)*work*d;f.acc+=q;if((f.at-=d)<=0){f.at=.24;const cr=G.rod===4&&R()<.15||G.rod===12&&R()<.2;dmg(f.acc*(cr?2.5:1),cr||sw&&R()<.18);f.acc=0;noise(.05,.05,5000,3000)}}}
- else{f.ten-=(mv==='jump'?36:mv==='dive'?22:mv==='thrash'?44:su?20:38)*d;f.hp=Math.min(f.max,f.hp+f.max*(mv==='dive'?.014:.008)*d)}
+  if(work){const q=P*(sw?1.9:1)*work*d;f.acc+=q;if((f.at-=d)<=0){f.at=.24;const cr=G.rod===4&&R()<.15||G.rod===12&&R()<.2;dmg(f.acc*(cr?1.75:1),cr||sw&&R()<.18);f.acc=0;noise(.05,.05,5000,3000)}}}
+ else{f.ten-=(mv==='jump'?36:mv==='dive'?22:mv==='thrash'?44*PULLK:su?20:38)*d;f.hp=Math.min(f.max,f.hp+f.max*(mv==='dive'?.00175:.001)*d)}
  // quẫy: từng cú lắc giật dây lên; thả chùng lâu là nó lắc văng lưỡi
- if(mv==='thrash'){if((f.beat-=d)<=0){f.beat=.38;f.ten+=11*Math.sqrt(f.push)*soft;const q=o.position.clone();spray(q,26,clamp(f.L*.2,.6,3),'#ffffff',.8);ring(q.setY(0),f.L*.8+2,'#ffffff',.6,.2);plop(.8);buzz(30,230);shake=Math.max(shake,.35)}f.loose=f.ten<12?f.loose+d:Math.max(0,f.loose-d*.6)}else f.loose=0;
+ if(mv==='thrash'){if((f.beat-=d)<=0){f.beat=.38;f.ten+=11*Math.sqrt(f.push)*soft*PULLK;const q=o.position.clone();spray(q,26,clamp(f.L*.2,.6,3),'#ffffff',.8);ring(q.setY(0),f.L*.8+2,'#ffffff',.6,.2);plop(.8);buzz(30,230);shake=Math.max(shake,.35)}f.loose=f.ten<12?f.loose+d:Math.max(0,f.loose-d*.6)}else f.loose=0;
  f.ten=clamp(f.ten,0,100);f.khi=Math.min(100,f.khi+khiRate()*d);potCd=Math.max(0,potCd-d);for(const b of $('pots').children)b.classList.toggle('off',f.khi>=99.5);f.slack=f.ten<=0?f.slack+d:0;if(f.slack>1&&mt<=0)say('Dây chùng quá!','Kéo lên kẻo cá tuột lưỡi',true,1);
  for(let i=0;i<cd.length;i++)cd[i]=Math.max(0,cd[i]-d);
  // cuộn dây: cá to lao đi thì kéo dây ra, êm thì cuộn lại
  const big=clamp((f.w/loadOf()-.12)/.88,0,1.35);f.rate=0;
- if(su&&!f.stun&&!f.ease){const k=mv==='dive'?(hold?.18:2):mv==='jump'?(hold?.25:.8):(hold?.3:1);f.rate=(big*7.5+(f.f[9]?1.4:0))*k}
- else if(!su&&!hold&&!f.stun)f.rate=big*1.2;
- f.run=Math.max(0,f.run+(f.rate-(!su&&hold?8:0))*d);
+ if(su&&!f.stun&&!f.ease){const k=mv==='dive'?(hold?.18:2):mv==='jump'?(hold?.25:.8):(hold?.3:1);f.rate=(big*7.5+(f.f[9]?1.4:0))*k*PULLK}
+ else if(!su&&!hold&&!f.stun)f.rate=big*1.2*PULLK;
+ f.run=Math.max(0,f.run+(f.rate-(!su&&hold?8*PULLK:0))*d);
  const out=f.D+f.run,used=clamp(out/f.cap);
  if(used>.75&&T>f.warnAt){f.warnAt=T+2.2;say('Sắp hết dây!',mv==='dive'?'Ghì chặt cho nó khỏi kéo thêm':'Êm lại là giữ để cuộn vào ngay',true,1.4);beep(980,.1,'square',.09);beep(980,.1,'square',.09,980,.14);buzz(90,230)}
  // cần hao khi dây căng quá mức hoặc cá quá tải
- wear(G.rod,(f.ten>85?1.4*d:0)+(f.w>loadOf()?.45*d:0));
+ wear(G.rod,(f.ten>85?.25*d:0)+(f.w>loadOf()?.06*d:0));
  const pr=clamp(f.hp/f.max),near=5.5+f.L*.95;f.D+=((near+pr*(5+f.L*.5)+(su?1+f.L*.15:0))-f.D)*d*1.2;const lim=clamp(cam.aspect*.32,.14,.42);f.a+=(Math.sin(T*.7)*lim*(su?1.25:1)-f.a)*d*(su?2.4:1.2);const a=castDir+f.a,sd=Math.cos(T*.7)>0?1:-1,far=f.D+Math.min(34,f.run*.4),x=p.x+Math.sin(a)*far,z=p.z+Math.cos(a)*far,h=waveH(x,z);
  let y=h+f.L*.025+(hold&&!su?Math.sin(T*13)*.06*f.L*.3:0),zr=.04,xr=Math.sin(T*9)*(su?.2:.05),yw=a+PI/2+(sd>0?0:PI)+Math.sin(T*1.6)*.35;if(f.f[1]==='dragon'||f.f[1]==='eel')y+=f.L*.02;
  if(mv==='jump'){// vọt khỏi mặt nước, xoay mình rồi đập xuống
@@ -3310,13 +3321,13 @@ let aL2=0,bend=0,rp=.5,ar=-.5,lean=0,recoil=0;
 // phần cong của mỗi đốt cần: ngọn mềm cong nhiều, gốc cứng cong ít
 const BW=(()=>{const w=[...Array(10)].map((_,k)=>((k+1.5)/11)**1.8),s=w.reduce((a,b)=>a+b);return w.map(x=>x/s)})();
 function pose(d){const k=Math.min(1,d*12);let a=-1.12,al=.06,r=.42,b=.05,l=0;const s=Math.sin(wk)*.75*walk;
- if(st==='charge'){a=-2.7;al=-1.2;r=-1.15;l=-.18}if(st==='fly'){a=-1.35;al=-1.2;r=timer<.25?.2:1.05;b=.25;l=.2}if(st==='wait'){a=-1.15;al=-1.05;r=.75;b=.12}if(st==='bite'){a=-1.2;al=-1.1;r=.8;b=.9}
+ if(st==='charge'){a=-2.7;al=-1.2;r=-1.15;l=-.18}if(st==='fly'){a=-1.35;al=-1.2;r=timer<.25?.2:1.05;b=.25;l=.2}if(spinning()){a=-2.0;al=-1.8;r=1.02;b=.7;l=-.14}if(st==='wait'){a=-1.15;al=-1.05;r=.75;b=.12}if(st==='bite'){a=-1.2;al=-1.1;r=.8;b=.9}
  if(st==='fight'){const t=F.ten/100;a=-1.5-(hold?.25:0);al=-1.45-(hold?.25:0);r=.28-(hold?.35:0)+(F.mode==='surge'?.35:0);b=.2+t*(1.55+.95*clamp(F.w/loadOf(),0,1.2))+(F.mode==='surge'?.15:0);l=-.12-t*.32+(F.mode==='surge'?.35:0);const u=me.position;dir=Math.atan2(F.o.position.x-u.x,F.o.position.z-u.z)}
  if(st==='haul'){a=-3;al=-2.8;r=-.9;b=-.5;l=-.4}if(st==='won'){a=-2.9+Math.sin(T*8)*.2;al=-2.9-Math.sin(T*8)*.2;r=.0;me.position.y=GY+Math.abs(Math.sin(T*6))*.45}if(poseT>.25){a=-3;al=-3;r=-.1;l=-.2;b=.2}
   const hands=holding();if(!hands){if(rowing()){const q=Math.sin(T*3.6);a=-1.05+q*.42;al=-1.15+q*.34;l=.1+q*.09}else{a=.04;al=.06}r=.42;b=.05}
   else if(fpOn()){if(st==='idle'){a=-1.45;al=-1.2;r=.8}else if(st==='wait'){a=-1.5;al=-1.35;r=1.05}else if(st==='bite'){a=-1.55;al=-1.4;r=1.1}else if(st==='fight'){a-=.08;r+=.28}}
  for(const q of [me.aR,me.aR.f,me.aL,me.aL.f,me.hR,me.hL])if(q)q.rotation.set(0,0,0);
- ar+=(a-ar)*k;rp+=(r-rp)*k;bend+=(b-bend)*k;lean+=(l-lean)*k;me.rotation.y=dir;me.up.rotation.x=lean;const up2=a=>a>-2.2,ex=a=>up2(a)?clamp(-a/1.5)*1.0:.25,eR=ex(ar);aL2+=(al-s-aL2)*k;me.aR.rotation.x=ar+eR*.62+s*(hands?.3:1);me.aR.f.rotation.x=-eR*1.15-walk*.25;const eL=ex(aL2);me.aL.rotation.x=aL2+eL*.62;me.aL.f.rotation.x=-eL*1.15-walk*.25;me.L.f.rotation.x=Math.max(0,-Math.cos(wk))*.9*walk+(st==='fight'?.5:.04);me.Rr.f.rotation.x=Math.max(0,Math.cos(wk))*.9*walk+(st==='fight'?.15:.04);me.aL.rotation.z=al<-1&&al>-2?-.38:.1;me.L.rotation.x=s+(st==='fight'?-.35:0);me.Rr.rotation.x=-s+(st==='fight'?.4:0);me.head.rotation.x=-lean*.6+(st==='fight'?.12:.05);me.head.rotation.y=st==='idle'&&!walk&&!fpOn()&&!sail?Math.sin(T*.8)*.25:0;faceUp(me,d);faceUp(di,d);me.up.position.y=me.hy+Math.abs(Math.sin(wk))*.08*walk+Math.sin(T*2)*.015;
+ ar+=(a-ar)*k;rp+=(r-rp)*k;bend+=(b-bend)*k;lean+=(l-lean)*k;me.rotation.y=dir+spinAng();me.up.rotation.x=lean;const up2=a=>a>-2.2,ex=a=>up2(a)?clamp(-a/1.5)*1.0:.25,eR=ex(ar);aL2+=(al-s-aL2)*k;me.aR.rotation.x=ar+eR*.62+s*(hands?.3:1);me.aR.f.rotation.x=-eR*1.15-walk*.25;const eL=ex(aL2);me.aL.rotation.x=aL2+eL*.62;me.aL.f.rotation.x=-eL*1.15-walk*.25;me.L.f.rotation.x=Math.max(0,-Math.cos(wk))*.9*walk+(st==='fight'?.5:.04);me.Rr.f.rotation.x=Math.max(0,Math.cos(wk))*.9*walk+(st==='fight'?.15:.04);me.aL.rotation.z=al<-1&&al>-2?-.38:.1;me.L.rotation.x=s+(st==='fight'?-.35:0);me.Rr.rotation.x=-s+(st==='fight'?.4:0);me.head.rotation.x=-lean*.6+(st==='fight'?.12:.05);me.head.rotation.y=st==='idle'&&!walk&&!fpOn()&&!sail?Math.sin(T*.8)*.25:0;faceUp(me,d);faceUp(di,d);me.up.position.y=me.hy+Math.abs(Math.sin(wk))*.08*walk+Math.sin(T*2)*.015;
  rod.position.copy(me.grip);rod.rotation.set(rp-me.aR.rotation.x-me.aR.f.rotation.x-lean+s*.3,0,0);handPose(d,fpOn()||al<-.8&&al>-2.2);recoil=Math.max(0,recoil-d*1.2);{const sh=st!=='fight'?0:F.mode==='surge'?Math.sin(T*31)*.08+Math.sin(T*19)*.05:F.ten>85?Math.sin(T*43)*.05:0,bn=bend+sh+Math.sin(T*24)*recoil*recoil*.8;for(let k=0;k<10;k++)rod.j[k].rotation.x=bn*BW[k]}if(broken(G.rod)){rod.j[5].rotation.x=2.3;rod.j[6].rotation.x+=.3}if(rod.g)rod.g.material.opacity=.4+.2*Math.sin(T*7);di.aR.rotation.x=-.5;di.aR.rotation.z=-.12;di.aR.f.rotation.x=-2.0;di.aR.f.rotation.z=Math.sin(T*4.5)*.3;di.aL.rotation.x=-.12;di.aL.f.rotation.x=-.35;di.up.rotation.x=.03*Math.sin(T*1.3);di.head.rotation.z=Math.sin(T*2)*.1;
  // dây câu
  me.updateMatrixWorld(true);rod.anim(T);const A=rod.tip.getWorldPosition(V()),on=st!=='haul'?st!=='won':false;line.o.visible=on;bobM.visible=/fly|wait|bite|idle|charge/.test(st);let B,sag=.6;if(st==='idle'||st==='charge'){B=rod.localToWorld(V(0,.62,.1));bobM.position.lerpVectors(A,B,.3);bobM.quaternion.setFromUnitVectors(V(0,1,0),V().subVectors(A,B).normalize());bobM.scale.setScalar(.62);sag=.0}else if(st==='fight'){const o=F.o;B=V(.46,-.02,0).applyQuaternion(o.quaternion).multiplyScalar(F.L).add(o.position);sag=(1-F.ten/100)*2.4}else{B=bobM.position.clone();if(st==='wait'){B.y+=.1*bobM.scale.y;sag=2.9}else sag=.5}
@@ -3349,7 +3360,7 @@ if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data||{});
 </script></body></html>
 
 <script>
-window.__ver=14;
+window.__ver=15;
 window.__ok=function(){return window.game&&window.game.ready()?1:0};
 window.__back=function(){var g=function(i){return document.getElementById(i)};if(!g('photo').hidden){g('phClose').click();return 1}if(!g('shop').hidden){g('bClose').click();return 1}var m=!g('nav').hidden?['nav','bMenu']:!g('ql').hidden?['ql','qbtn']:0;if(m){g(m[0]).hidden=true;g(m[1]).setAttribute('aria-expanded','false');return 1}return g('win').hidden?0:1};
 </script>
