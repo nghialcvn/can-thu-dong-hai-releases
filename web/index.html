@@ -343,7 +343,7 @@ const lift=f=>({seahorse:.43,jelly:.4,octo:.27,crab:.2,croc:.19,turtle:.14}[f[1]
 // SKILLK: sức của chiêu, linh thú và nội tại gây sát thương. PULLK: lực kéo của cá
 const SKILLK=.5,PULLK=1.5,hpOf=w=>260*w**.45,priceOf=(f,w)=>Math.max(5,Math.round(f[6]*w**.55)),lenOf=w=>clamp(1.5*w**.255,1.3,24);
 // độ trâu của cá theo vùng và theo hạng
-const ZHP=[1,1.1,1.35,1.7,2.2,1.2,2.5,3,1.2,1.5,1.9],THP=[.6,.6,.6,.6,1.3,1.6];
+const ZHP=[1,1.1,1.35,1.7,2.2,1.2,2.5,3,1.2,1.5,1.9],THP=[.6,.6,.6,.6,.91,1.12];
 // ===== CẤP NHÂN VẬT VÀ TÚI CÁ =====
 // hạng cá: 0 thường, 1 hiếm, 2 quý hiếm, 3 siêu hiếm, 4 sử thi, 5 truyền thuyết
 const rarOf=f=>f[9]?f[9]:f[5]>=8?0:f[5]>=5?1:f[5]>=3?2:3;
@@ -3363,7 +3363,7 @@ if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data||{});
 </script></body></html>
 
 <script>
-window.__ver=16;
+window.__ver=17;
 window.__ok=function(){return window.game&&window.game.ready()?1:0};
 window.__back=function(){var g=function(i){return document.getElementById(i)};if(!g('photo').hidden){g('phClose').click();return 1}if(!g('shop').hidden){g('bClose').click();return 1}var m=!g('nav').hidden?['nav','bMenu']:!g('ql').hidden?['ql','qbtn']:0;if(m){g(m[0]).hidden=true;g(m[1]).setAttribute('aria-expanded','false');return 1}return g('win').hidden?0:1};
 </script>
